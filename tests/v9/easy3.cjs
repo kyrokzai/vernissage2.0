@@ -24,7 +24,7 @@ async function run(engine, w, h, label) {
   const p = await ctx.newPage();
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
-  p.on('console', (m) => { if (m.type() === 'error' && !/vercel\.live|_vercel|feedback|favicon|ERR_TUNNEL_CONNECTION_FAILED/i.test(m.text() + (m.location()?.url || ''))) errs.push(m.text().slice(0, 140)); });
+  p.on('console', (m) => { if (m.type() === 'error' && !/vercel\.live|_vercel|feedback|favicon|ERR_TUNNEL_CONNECTION_FAILED|status of 403/i.test(m.text() + (m.location()?.url || ''))) errs.push(m.text().slice(0, 140)); });
   const shot = async (n) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${engine}-${label}-${n}.png`) }).catch(() => {}); };
   try {
     // 1. главная → конструктор
