@@ -6,10 +6,10 @@
  * только разрешённые параметры выбора — что создать, планировку и отделку. Адрес сборки задаётся при сборке сайта
  * (PUBLIC_VN_CONFIGURATOR_URL); по умолчанию — тестовый Preview ветки интеграции.
  */
-// feature/easy3-site: встроен конструктор EASY 3.0 (ветка feature/vernissage-easy-3.0, проект Vercel vernissage-studio, без
+// feature/easy3-site: встроен конструктор EASY 3.0 (ветка feature/vernissage-easy-3.0, проект Vercel formiq-configurator, без Vercel Authentication, без
 // STUDIO PRO) — «На сайт салона» возвращает на сайт, открывший конструктор (параметр home, разрешённые адреса проверяет
 // конструктор), с проектом и выбранным языком.
-const PREVIEW = 'https://vernissage-studio-git-feature-vernissage-easy-30-kyrokzai.vercel.app/';
+const PREVIEW = 'https://formiq-configurator-git-feature-vernissage-easy-30-kyrokzai.vercel.app/';
 const fromEnv = import.meta.env.PUBLIC_VN_CONFIGURATOR_URL as string | undefined;
 /** https:// — опубликованная сборка; http://127.0.0.1 — только локальные проверки. */
 const valid = (u: string | undefined) => !!u && /^(https:\/\/[\w.-]+|http:\/\/127\.0\.0\.1:\d{2,5})\/([\w./-]*)$/.test(u);

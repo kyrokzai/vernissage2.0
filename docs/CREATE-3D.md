@@ -46,8 +46,8 @@ PUBLIC_VN_CONFIGURATOR_URL=http://127.0.0.1:4176/ npx astro build --outDir <па
 ## EASY 3.0 на сайте (ветка `feature/easy3-site`, от `experiment/cinematic@53f4428`)
 
 - Встроенный конструктор — **EASY 3.0** (боковые панели, контекстные каталоги, 2D/3D, большая рабочая область, Академия). Адрес по умолчанию —
-  Preview ветки `feature/vernissage-easy-3.0` проекта Vercel `vernissage-studio`:
-  `https://vernissage-studio-git-feature-vernissage-easy-30-kyrokzai.vercel.app/` (`src/data/create3d.ts`, `PREVIEW`; переопределяется `PUBLIC_VN_CONFIGURATOR_URL`).
+  Preview ветки `feature/vernissage-easy-3.0` проекта Vercel `formiq-configurator` (без Vercel Authentication):
+  `https://formiq-configurator-git-feature-vernissage-easy-30-kyrokzai.vercel.app/` (`src/data/create3d.ts`, `PREVIEW`; переопределяется `PUBLIC_VN_CONFIGURATOR_URL`).
 - **STUDIO PRO с клиентского сайта убран**: сборка конструктора для VERNISSAGE не содержит кода STUDIO PRO, переключателя режимов, входа для сотрудников и регистрации.
 - Фрейм (`?embed=1`) не повторяет логотип, «На сайт салона» и RU/ҚАЗ — это делает шапка сайта; язык сайта передаётся параметром `lang`.
 - «Конструктор на весь экран» открывает тот же проект отдельной страницей (проект переезжает в `#scene=`); «На сайт салона» возвращает на страницу,
