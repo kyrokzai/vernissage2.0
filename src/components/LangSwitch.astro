@@ -3,11 +3,14 @@
 // (localStorage vn-lang); место на странице переносится на другой язык. Отметку текущего языка в /kk/ ставит сборка.
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname.replace(/\/index\.html$/, '/').slice(base.length).replace(/^kk\//, '');
+// страница без казахской версии (политика конфиденциальности) — ҚАЗ ведёт на казахскую главную
+import { PAGES } from '../i18n/pages.mjs';
+const kkPath = PAGES.includes(path) ? path : '';
 interface Props { tone?: 'light' | 'dark' }
 const { tone = 'dark' } = Astro.props;
 ---
 <div class:list={['lsw', `lsw--${tone}`]} role="group" aria-label="Язык сайта">
-  <a href={base + 'kk/' + path} hreflang="kk" lang="kk" aria-label="Қазақша" data-lang="kk">ҚАЗ</a><a href={base + path} hreflang="ru" lang="ru" aria-label="Русский" aria-current="true" data-lang="ru">РУС</a>
+  <a href={base + 'kk/' + kkPath} hreflang="kk" lang="kk" aria-label="Қазақша" data-lang="kk">ҚАЗ</a><a href={base + path} hreflang="ru" lang="ru" aria-label="Русский" aria-current="true" data-lang="ru">РУС</a>
 </div>
 <script>
   document.addEventListener('click', (e) => {

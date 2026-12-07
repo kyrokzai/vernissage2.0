@@ -1,0 +1,31 @@
+# VERNISSAGE — сайт на хостинге заказчика (Apache, PS.kz). Собирается scripts/build-hosting.sh.
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # HTTPS и адрес без www. Включить (убрать #) после выпуска SSL-сертификата для vernissage.kz и www.vernissage.kz.
+  # RewriteCond %{HTTPS} !=on [OR]
+  # RewriteCond %{HTTP_HOST} ^www\. [NC]
+  # RewriteRule ^ https://vernissage.kz%{REQUEST_URI} [R=301,L]
+
+  # Старые адреса сайта на Tilda — постоянные переадресации, чтобы не терять поиск и сохранённые ссылки
+  RewriteRule ^keys/?$ /portfolio/residential/ [R=301,L]
+  RewriteRule ^izgotovleniye-mebeli(-v-astane)?/?$ / [R=301,L]
+  RewriteRule ^page79121206\.html$ / [R=301,L]
+  RewriteRule ^quiz1/?$ /#contact [R=301,NE,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

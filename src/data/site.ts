@@ -16,8 +16,8 @@ export const CONTACTS = {
   address: 'г. Астана, улица Альмукана Сембинова, 19/1',
   map: 'https://2gis.kz/astana/geo/9570784863336855',
   hours: ['Пн–пт: 10:00–19:00', 'Сб: 10:00–16:00'],
-  privacy: 'https://vernissage.kz/privacy',
-  allProjects: 'https://vernissage.kz/keys',
+  privacy: import.meta.env.BASE_URL + 'privacy/',
+  allProjects: import.meta.env.BASE_URL + 'portfolio/residential/',
   social: [
     { name: 'Instagram', href: 'https://www.instagram.com/company_vernissage/' },
     { name: 'TikTok', href: 'https://www.tiktok.com/@guleke_znaet' },
