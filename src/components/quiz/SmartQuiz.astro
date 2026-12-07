@@ -1,0 +1,104 @@
+---
+// Умный квиз «Рассчитать стоимость» (VERNISSAGE × FORMIQ). Разметка — здесь (тексты переводит сборка, src/i18n/kk.json),
+// поведение — src/scripts/quiz.ts. Открывается кнопками с data-quiz, ссылками #quiz / #vn-quiz и на странице /quiz/.
+// Цен и скидок квиз не называет: стоимость считает менеджер после замера.
+import { CONTACTS } from '../../data/site';
+interface Props { embed?: boolean }
+const { embed = false } = Astro.props;
+const opt = (v: string, t: string, d?: string) => ({ v, t, d });
+const PRIVATE = [
+  opt('kitchen', 'Кухня', 'Прямая, угловая или с островом'),
+  opt('wardrobe', 'Шкаф / гардеробная', 'Встроенные шкафы, гардеробные комнаты'),
+  opt('home', 'Мебель для всего дома', 'Несколько помещений по одному проекту'),
+  opt('other', 'Другая мебель', 'Гостиная, прихожая, кабинет, ванная и другое'),
+];
+const OTHER = [
+  opt('tv', 'Гостиная / ТВ-зона'), opt('hallway', 'Прихожая'), opt('desk', 'Кабинет'), opt('bathroom', 'Ванная'),
+  opt('chest', 'Комод'), opt('shelving', 'Стеллаж'), opt('none', 'Другое'),
+];
+const BUSINESS = [
+  opt('office', 'Офис'), opt('horeca', 'HoReCa', 'Ресторан, кафе, отель'), opt('shop', 'Магазин / шоурум'), opt('other', 'Другое коммерческое помещение'),
+];
+const AREA = [opt('s50', 'до 50 м²'), opt('s150', '50–150 м²'), opt('s500', '150–500 м²'), opt('s500p', 'более 500 м²'), opt('unk', 'Пока не знаю')];
+const WHEN = [opt('asap', 'Как можно скорее'), opt('month', 'В течение месяца'), opt('q', 'Через 1–3 месяца'), opt('look', 'Пока присматриваюсь')];
+---
+<dialog class:list={['sq', embed && 'sq--embed']} id="sq" aria-labelledby="sq-title" data-embed={embed ? '1' : undefined}>
+  <div class="sq-card">
+    <header class="sq-top">
+      <button class="sq-back" type="button" data-sq-back aria-label="Назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="sq-title" id="sq-title">Расчёт стоимости</p>
+      <button class="sq-x" type="button" data-sq-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="sq-prog" aria-hidden="true"><span data-sq-bar></span></div>
+    <p class="sq-count" data-sq-count aria-live="polite"></p>
+
+    <form class="sq-body" novalidate data-sq-form>
+      <section class="sq-step" data-step="who">
+        <h2 class="sq-h">Для кого мебель?</h2>
+        <div class="sq-opts sq-opts--2">
+          <button type="button" class="sq-o" data-k="who" data-v="private"><b>Частное лицо</b><span>Квартира или дом</span></button>
+          <button type="button" class="sq-o" data-k="who" data-v="business"><b>Компания / бизнес</b><span>Офис, HoReCa, магазин</span></button>
+        </div>
+      </section>
+
+      <section class="sq-step" data-step="item" hidden>
+        <h2 class="sq-h">Что нужно изготовить?</h2>
+        <div class="sq-opts sq-opts--2">{PRIVATE.map((o) => <button type="button" class="sq-o" data-k="item" data-v={o.v}><b>{o.t}</b><span>{o.d}</span></button>)}</div>
+      </section>
+
+      <section class="sq-step" data-step="sub" hidden>
+        <h2 class="sq-h">Какая мебель?</h2>
+        <div class="sq-opts sq-opts--3">{OTHER.map((o) => <button type="button" class="sq-o sq-o--s" data-k="sub" data-v={o.v}><b>{o.t}</b></button>)}</div>
+      </section>
+
+      <section class="sq-step" data-step="path" hidden>
+        <h2 class="sq-h">Как удобнее продолжить?</h2>
+        <p class="sq-note" data-sq-back3d hidden>Вы уже начали проект в 3D — его можно продолжить или передать специалисту.</p>
+        <div class="sq-opts sq-opts--2">
+          <button type="button" class="sq-o sq-o--3d" data-k="path" data-v="3d"><b>Создать самостоятельно в 3D</b><span>Конструктор откроется сразу на нужной мебели: форму, размеры и материалы выберете там</span></button>
+          <button type="button" class="sq-o" data-k="path" data-v="consult"><b>Получить консультацию специалиста</b><span>Менеджер свяжется, уточнит задачу и договорится о бесплатном замере</span></button>
+        </div>
+        <p class="sq-note" data-sq-no3d hidden>Эту мебель удобнее обсудить со специалистом: в 3D-конструкторе её пока нет.</p>
+      </section>
+
+      <section class="sq-step" data-step="biz" hidden>
+        <h2 class="sq-h">Какое помещение?</h2>
+        <div class="sq-opts sq-opts--2">{BUSINESS.map((o) => <button type="button" class="sq-o" data-k="biz" data-v={o.v}><b>{o.t}</b>{o.d && <span>{o.d}</span>}</button>)}</div>
+      </section>
+
+      <section class="sq-step" data-step="task" hidden>
+        <h2 class="sq-h">Расскажите о задаче</h2>
+        <fieldset class="sq-f">
+          <legend>Примерная площадь</legend>
+          <div class="sq-chips">{AREA.map((a) => <button type="button" class="sq-chip" data-k="area" data-v={a.v} aria-pressed="false">{a.t}</button>)}</div>
+        </fieldset>
+        <div class="sq-f"><label for="sq-task">Что нужно сделать</label><textarea id="sq-task" name="task" rows="3" maxlength="600" placeholder="Например: ресепшен, рабочие места на 12 человек и переговорная"></textarea></div>
+        <div class="sq-f"><label for="sq-budget">Бюджет <span>— необязательно</span></label><input id="sq-budget" name="budget" type="text" maxlength="80" placeholder="Если есть ориентир"></div>
+        <p class="sq-err" data-sq-err="task" role="alert" hidden></p>
+        <button class="v-btn v-btn--p sq-next" type="button" data-sq-next="task">Далее</button>
+      </section>
+
+      <section class="sq-step" data-step="when" hidden>
+        <h2 class="sq-h">Когда планируете начать?</h2>
+        <div class="sq-opts sq-opts--2">{WHEN.map((w) => <button type="button" class="sq-o sq-o--s" data-k="when" data-v={w.v}><b>{w.t}</b></button>)}</div>
+      </section>
+
+      <section class="sq-step" data-step="contact" hidden>
+        <h2 class="sq-h">Куда прислать ответ?</h2>
+        <p class="sq-sum" data-sq-sum></p>
+        <div class="sq-f"><label for="sq-name">Как к вам обращаться</label><input id="sq-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Имя"></div>
+        <div class="sq-f"><label for="sq-tel">Телефон</label><input id="sq-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 (___) ___-__-__"></div>
+        <label class="x-chk sq-chk" for="sq-ok"><input type="checkbox" id="sq-ok" name="ok"><span>Согласен на обработку персональных данных по <a href={CONTACTS.privacy} target="_blank" rel="noopener noreferrer">политике конфиденциальности</a></span></label>
+        <p class="sq-err" data-sq-err="contact" role="alert" hidden></p>
+        <button class="v-btn v-btn--p sq-next" type="submit">Отправить через WhatsApp</button>
+        <p class="sq-hint">Откроется WhatsApp с готовым сообщением — нажмите «Отправить» в чате. Стоимость рассчитает менеджер после бесплатного замера.</p>
+      </section>
+
+      <section class="sq-step" data-step="done" hidden>
+        <h2 class="sq-h">Спасибо!</h2>
+        <p class="sq-note">Если WhatsApp не открылся, позвоните или напишите нам: <a href={CONTACTS.phoneHref}>+7 747 561 3005</a>.</p>
+        <button class="v-btn v-btn--s sq-next" type="button" data-sq-close>Вернуться на сайт</button>
+      </section>
+    </form>
+  </div>
+</dialog>

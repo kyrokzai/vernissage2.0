@@ -5,6 +5,8 @@
 import '../styles/v9-site.css';
 import '../styles/v9-cine.css'; // эксперимент Cinematic
 import Bar from '../components/v9/Bar.astro';
+import SmartQuiz from '../components/quiz/SmartQuiz.astro';
+import '../styles/quiz.css';
 import '../styles/i18n.css';
 import { PAGES } from '../i18n/pages.mjs';
 import favicon from '../assets/logo/mark.svg';
@@ -59,9 +61,11 @@ const ld = {
     <slot />
   </main>
   <Bar />
+  <SmartQuiz />
   <script>
     import '../scripts/v9/site';
     import '../scripts/v9/cine';
+    import '../scripts/smart-quiz';
   </script>
 </body>
 </html>

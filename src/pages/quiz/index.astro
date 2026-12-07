@@ -1,0 +1,29 @@
+---
+// Квиз «Рассчитать стоимость» отдельной страницей: для встраивания в другие сайты (Tilda — public/quiz-embed.js, фрейм
+// /quiz/?embed=1 поверх страницы) и для прямой ссылки. Казахская версия — /kk/quiz/ (src/i18n/pages.mjs).
+import '../../styles/v9-site.css';
+import '../../styles/i18n.css';
+import '../../styles/quiz.css';
+import SmartQuiz from '../../components/quiz/SmartQuiz.astro';
+import favicon from '../../assets/logo/mark.svg';
+const canonical = new URL(import.meta.env.BASE_URL + 'quiz/', Astro.site).href;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Расчёт стоимости мебели — VERNISSAGE</title>
+  <meta name="description" content="Несколько вопросов о мебели или помещении — менеджер VERNISSAGE свяжется и рассчитает стоимость после бесплатного замера." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F6F1E8" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href={favicon.src} />
+  {[['ru', ''], ['kk', 'kk/']].map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(import.meta.env.BASE_URL + p + 'quiz/', Astro.site).href} />)}
+  <script is:inline>if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add('sq-embed')</script>
+</head>
+<body>
+  <SmartQuiz embed />
+  <script>import '../../scripts/smart-quiz';</script>
+</body>
+</html>

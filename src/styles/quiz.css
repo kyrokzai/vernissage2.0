@@ -1,0 +1,70 @@
+/* Умный квиз «Рассчитать стоимость» (src/components/quiz/SmartQuiz.astro): карточка по центру на компьютере и iPad,
+   на весь экран на телефоне. Токены и кнопки — из v9-site.css. */
+html.sq-on{overflow:hidden}
+.sq{position:fixed;inset:0;margin:auto;width:min(780px,calc(100% - 48px));height:auto;min-height:min(520px,calc(100dvh - 48px));max-height:min(760px,calc(100dvh - 48px));max-width:none;padding:0;border:0;border-radius:6px;background:var(--ivory);color:var(--ink);box-shadow:0 40px 90px -30px rgba(36,31,26,.6);overflow:hidden;font:400 16px/1.6 var(--sans)}
+.sq[open]{display:flex;animation:sq-pop .45s var(--ease-out)}
+.sq::backdrop{background:rgba(36,31,26,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sq-card{display:flex;flex-direction:column;width:100%;min-height:0}
+.sq-top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:14px 16px 8px}
+.sq-title{grid-column:2;margin:0;text-align:center;font:500 20px/1.2 var(--serif);color:var(--ink-2)}
+.sq-back,.sq-x{width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.sq-back{grid-column:1;grid-row:1}.sq-x{grid-column:3;grid-row:1}
+.sq-back:hover,.sq-x:hover{background:var(--stone)}
+.sq-back svg,.sq-x svg{width:22px;height:22px}
+.sq-prog{height:2px;margin:0 32px;background:var(--line);overflow:hidden}
+.sq-prog span{display:block;height:100%;background:var(--bronze);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease-out)}
+.sq-count{min-height:20px;margin:10px 32px 0;font:500 13px/1.5 var(--sans);color:var(--muted)}
+.sq-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 32px 32px}
+.sq-h{margin:6px 0 26px;font:500 clamp(32px,4.2vw,46px)/1.06 var(--serif);letter-spacing:-.005em;outline:0}
+.sq-opts{display:grid;gap:12px}
+.sq-opts--2{grid-template-columns:1fr 1fr}
+.sq-opts--3{grid-template-columns:repeat(3,1fr)}
+.sq-o{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:104px;padding:18px 22px;text-align:left;background:#FBF8F2;color:var(--ink);border:1px solid var(--line-2);border-radius:4px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .3s,background .3s,transform .35s var(--ease-out),box-shadow .35s}
+.sq-o b{font:600 23px/1.15 var(--serif)}
+.sq-o span{font:400 14px/1.45 var(--sans);color:var(--muted)}
+.sq-o--s{min-height:68px}
+.sq-o:hover{border-color:var(--bronze-line);transform:translateY(-2px);box-shadow:0 16px 26px -20px rgba(36,31,26,.55)}
+.sq-o:active{transform:scale(.985)}
+.sq-o[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+.sq-o--3d{background:#2A2521;border-color:#2A2521;color:var(--ivory)}
+.sq-o--3d span{color:rgba(246,241,232,.74)}
+.sq-o--3d:hover,.sq-o--3d[aria-pressed=true]{background:#2A2521;border-color:var(--bronze-line)}
+.sq-f{margin:0 0 22px;padding:0;border:0;min-width:0}
+.sq-f label,.sq-f legend{display:block;padding:0;margin:0 0 10px;font:600 14px/1.4 var(--sans);color:var(--ink-2)}
+.sq-f label span{font-weight:400;color:var(--muted)}
+.sq-f input,.sq-f textarea{display:block;width:100%;padding:14px 16px;border:1px solid var(--line-2);border-radius:4px;background:#FBF8F2;color:var(--ink);font:400 18px/1.4 var(--sans);outline:0;transition:border-color .25s;-webkit-appearance:none;appearance:none}
+.sq-f textarea{resize:vertical;min-height:96px}
+.sq-f input:focus,.sq-f textarea:focus{border-color:var(--bronze)}
+.sq-f ::placeholder{color:#8C8174}
+.sq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sq-chip{min-height:48px;padding:0 20px;border:1px solid var(--line-2);border-radius:999px;background:#FBF8F2;color:var(--ink);font:500 15px/1 var(--sans);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.sq-chip:hover{border-color:var(--bronze-line)}
+.sq-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.sq-next{width:100%;margin-top:6px}
+.sq-err{margin:0 0 12px;font-size:14px;color:#9A3B26}
+.sq-note{margin:0 0 18px;font-size:15px;color:var(--ink-2)}
+.sq-note a{color:var(--ink)}
+.sq-opts+.sq-note{margin:18px 0 0}
+.sq-sum{margin:-12px 0 22px;font:600 14px/1.5 var(--sans);color:var(--bronze-text)}
+.sq-chk{margin:2px 0 18px}
+.sq-hint{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.sq-in{animation:sq-in .5s var(--ease-out)}
+.sq-in--b{animation-name:sq-in-b}
+@keyframes sq-pop{from{opacity:0;transform:translateY(18px) scale(.985)}}
+@keyframes sq-in{from{opacity:0;transform:translateX(22px)}}
+@keyframes sq-in-b{from{opacity:0;transform:translateX(-22px)}}
+@media (prefers-reduced-motion:reduce){.sq[open],.sq-in{animation:none}.sq-prog span{transition:none}}
+@media (max-width:640px){
+  .sq{width:100%;height:100%;max-height:100dvh;border-radius:0;box-shadow:none}
+  .sq-top{padding:calc(8px + env(safe-area-inset-top,0px)) 8px 6px}
+  .sq-prog,.sq-count{margin-inline:20px}
+  .sq-body{padding:4px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+  .sq-h{margin-bottom:20px}
+  .sq-opts--2{grid-template-columns:1fr}
+  .sq-opts--3{grid-template-columns:1fr 1fr}
+  .sq-o{min-height:78px;padding:16px 18px}
+  .sq-o--s{min-height:60px}
+  .sq-o b{font-size:21px}
+}
+/* /quiz/?embed=1 во фрейме (Tilda): страница прозрачна, видна только карточка квиза */
+html.sq-embed,html.sq-embed body{background:transparent}
