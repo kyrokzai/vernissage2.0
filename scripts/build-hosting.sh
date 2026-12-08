@@ -14,6 +14,7 @@ rm -rf dist && npx astro build
 rm -rf dist/lab dist/diag dist/legacy dist/cs dist/cine dist/media
 cp hosting/.htaccess dist/.htaccess
 cp hosting/assets.htaccess dist/_assets/.htaccess
-printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
+printf 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' "$VN_SITE_URL" > dist/robots.txt
+node scripts/seo-files.mjs dist "$VN_SITE_URL"
 [ "${PUBLIC_VN_NOINDEX:-0}" = 1 ] && printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
 echo "build $VN_BUILD → dist ($(du -sh dist | cut -f1)), сайт $VN_SITE_URL, конструктор $PUBLIC_VN_CONFIGURATOR_URL"
