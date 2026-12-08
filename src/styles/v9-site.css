@@ -727,3 +727,11 @@ a{color:inherit}
 .k-tech{display:block;margin-top:6px;font-weight:600;color:var(--ink-2)}
 .x-soc a,.x-ftr-bot a{color:inherit;text-decoration:none;padding-block:6px;display:inline-block}
 .x-soc a:hover,.x-ftr-bot a:hover{text-decoration:underline}
+
+/* Premium 3D showcase: a full interior render fills the arched niche (walls, floor, light and décor are in the picture itself) */
+.k-niche,.k-stage .k-niche{aspect-ratio:1100/1040}
+.k-view{inset:0;left:0;right:0;bottom:0;aspect-ratio:auto;mix-blend-mode:normal}
+.k-view .r{transform:scale(1.012)}
+.k-view .r.on{transform:none}
+.k-niche .wm{display:none}
+.k-niche{box-shadow:inset 0 30px 60px -44px rgba(60,42,26,.34),0 70px 90px -80px rgba(36,31,26,.6)}
