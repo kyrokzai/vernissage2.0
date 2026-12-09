@@ -2,6 +2,7 @@
 # Сборка VERNISSAGE для vernissage.kz на Tilda (Personal): страницы — блоки T123 (dist/tilda/), файлы сайта — с Vercel.
 # На Vercel эту сборку запускает vercel.json ветки; постоянный адрес файлов VN_ASSET_ORIGIN закрепляется за сборкой
 # (alias vernissage-kz.vercel.app), поэтому вставленные в Tilda блоки не ломаются при следующих сборках ветки.
+# public/_assets/ — файлы уже вставленных в Tilda блоков, которых нет в новой сборке (до замены блоков в Tilda).
 #   VN_ASSET_ORIGIN             адрес файлов сайта, по умолчанию https://vernissage-kz.vercel.app
 #   PUBLIC_VN_CONFIGURATOR_URL  EASY 3.0, по умолчанию https://vernissage-3d.vercel.app/
 set -euo pipefail
