@@ -147,7 +147,7 @@ export function initQuiz() {
     if (data.services.includes('Ремонт') && RATE) {
       const v = 'Ремонт от ' + money(data.area * RATE);
       $('r-est-val').textContent = v;
-      $('r-est-note').textContent = `Ориентир по минимальной ставке от ${money(RATE)} за м². Это не окончательная смета: точную стоимость подготовим после бесплатного замера и зафиксируем в договоре.`;
+      $('r-est-note').textContent = `Ориентир по минимальной ставке от ${money(RATE)} за м². Это не окончательная смета: точную стоимость подготовим после замера и зафиксируем в договоре.`;
       est.hidden = false;
       estLine = '\nОриентир с сайта: ' + v.toLowerCase() + ' (предварительно)';
     } else est.hidden = true;
