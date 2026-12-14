@@ -45,7 +45,7 @@ html.cs-on .jr{height:260vh;height:260svh}
   .cr2-head,.wk2-head,.sp2-head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6vw;margin-bottom:56px}
   .cr2-head .r2-eb,.wk2-head .r2-eb,.sp2-head .r2-eb{grid-column:1/-1;margin-bottom:-8px}
   .cr2-head .r2-lead,.sp2-head .r2-lead,.wk2-side .r2-lead{margin:0 0 10px}
-  .cr2-list{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,1fr);gap:44px 2.4vw;overflow:visible;padding-bottom:40px}
+  .cr2-list{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);gap:44px 2.4vw;overflow:visible;padding-bottom:40px}
   .cr2-list li:nth-child(even){transform:translateY(40px)}
   .cr2-th{aspect-ratio:5/6}
   .cr2-n{font-size:clamp(24px,2vw,32px)}

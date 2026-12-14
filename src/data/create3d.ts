@@ -26,6 +26,7 @@ export const STARTS = [
   ['shelving', 'Стеллаж'],
   ['desk', 'Кабинет'],
   ['bathroom', 'Ванная'],
+  ['partition', 'Раздвижные перегородки'],
 ] as const;
 export const LAYOUTS = ['straight', 'corner', 'island'] as const;
 export const FINISHES = ['oak', 'walnut', 'ivory', 'graphite'] as const;
@@ -37,7 +38,7 @@ const has = <T extends string>(list: readonly T[], v: string | null): v is T => 
  * «Спальни» — шкафы и световые линии, «Кабинеты» — встроенный стеллаж и стол.
  */
 export const CATEGORY_LINKS: Record<string, Start> = {
-  'Кухни': 'kitchen', 'Шкафы и гардеробные': 'wardrobe', 'Гостиные': 'tv', 'Спальни': 'wardrobe', 'Ванные': 'bathroom', 'Кабинеты': 'desk',
+  'Кухни': 'kitchen', 'Шкафы и гардеробные': 'wardrobe', 'Гостиные': 'tv', 'Спальни': 'wardrobe', 'Ванные': 'bathroom', 'Кабинеты': 'desk', 'Раздвижные перегородки': 'partition',
 };
 
 /** Адрес фрейма: только известные параметры; остальное из адреса страницы во фрейм не попадает. */
